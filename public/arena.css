@@ -1,0 +1,103 @@
+#utilities,#more,#raidBar{position:absolute}
+#utilities{left:var(--margin);top:48%;transform:translateY(-50%);overflow:hidden}
+#utilities button{width:calc(var(--size) - 2px);height:var(--size);border-radius:0;position:relative}
+#utilities button+button{border-top:1px solid #ebebf1}
+#utilities button.current,#utilities button:hover{color:var(--violet);background:var(--tint)}
+#utilities button.alert:before{content:"";position:absolute;right:6px;top:5px;width:8px;height:8px;border-radius:50%;background:#fc3358}
+#more{display:none}
+#intensity,#territories{pointer-events:none}
+body.review #territories,body.review #intensity{display:none}
+#area{padding:5px 9px;background:var(--tint);color:var(--deep);border-radius:8px;font-size:13px}
+#raidBar:not([hidden])~#toast{top:82px}
+#season{font-variant-numeric:tabular-nums}
+#season svg,#countdown{color:var(--violet)}
+#countdown{min-width:62px}
+#seasonNum{font-size:13px;color:var(--muted)}
+#raidBar{top:22px;left:50%;transform:translateX(-50%);height:var(--size);background:#292039;color:white;border:0;padding:0 15px;white-space:nowrap;font-size:14px}
+#raidBar svg{color:#ffa7c7}
+#toast{z-index:5}
+.world #palette{display:flex;align-items:center;justify-content:space-between;gap:18px;width:max-content;max-width:96vw}
+.world #palette #picker,.world #colors{display:none}
+.world #territory{padding:0 8px;gap:14px;min-width:0}
+.world #territoryLabel{overflow:hidden;text-overflow:ellipsis}
+#territory .avatar{width:32px;height:32px}
+#territory .avatar svg{color:var(--violet)}
+.world #place{min-width:124px}
+.teamRow{display:flex;gap:11px;align-items:center;padding:11px 3px;border-bottom:1px solid #ededf4}
+.teamRow div{flex:1;overflow-wrap:anywhere;min-width:0}
+.teamRow small{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.teamRow .avatar{width:32px!important;height:32px!important}
+#content .teamRow button:not(.primary,.avatar){font-size:13px;padding:0 9px;min-height:36px}
+#content .actions{display:grid;gap:10px}
+.actions button{width:100%}
+#content select{font:inherit;background:white;color:var(--ink);border:1px solid var(--edge);padding:12px;border-radius:10px}
+#logos .avatar{flex-shrink:1;aspect-ratio:1;max-height:44px;height:auto}
+#swatches{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;padding:4px}
+#content #swatches button{min-height:0;aspect-ratio:1;padding:0;border-radius:8px;border:none}
+#swatches .selected{outline:2px solid var(--ink);outline-offset:2px}
+#content .accounts{display:flex;gap:8px;flex-wrap:wrap}
+#content .accounts button{flex:1;font-size:13px;padding:0 8px;white-space:normal}
+.twitch{background:#6a38d5;color:white}
+.kick{background:#172522;color:#84f36c}
+.twitch:hover,.kick:hover{color:var(--deep)}
+.miniNote{font-size:12px}
+.worldRanks{display:grid;gap:6px;max-height:24vh;overflow:auto}
+#content:has(.teamRow) {gap:10px}
+@media(min-width:961px) and (max-width:1170px){
+  nav button{padding:0 9px;font-size:14px}
+  #username{max-width:63px}
+  #wordmark{width:102px}
+  #profile{gap:6px}
+}
+@media(max-width:1030px){
+  #username,#profile svg{display:none}
+  #raidBar{top:76px}
+}
+@media(max-width:860px) and (min-width:761px){
+  nav button{padding:0 7px;gap:6px;font-size:13px}
+  #profile{padding-left:9px}
+  #wordmark{width:85px}
+  #brand{gap:6px}
+}
+@media(max-width:760px){
+  #raidBar:not([hidden])~#toast{top:148px}
+  #area{font-size:12px;padding:4px}
+  .world #territoryLabel{max-width:34vw}
+  #utilities{display:none}
+  #more{display:flex;right:var(--margin);top:62px;width:var(--size);height:var(--size);border-radius:12px}
+  #season{position:absolute;top:49px;left:111px;min-height:31px;font-size:12px;padding:0 9px;gap:4px}
+  #season svg{width:16px}
+  #seasonNum{font-size:11px}
+  #countdown{min-width:50px}
+  #raidBar{top:101px;min-height:31px;height:31px;font-size:12px}
+  .world #palette{min-width:min(360px,92vw);padding:10px 13px;gap:10px}
+  .world #territory{padding:0 3px;gap:10px;font-size:14px}
+  .world #place{min-width:92px;padding:0 12px}
+  .world #help{left:auto;right:var(--margin);bottom:calc(var(--bottom) + 80px)}
+  .world #sound{bottom:calc(var(--bottom) + 80px)}
+  .world aside{bottom:calc(var(--bottom) + 125px)}
+  #status{top:calc(var(--head) + 65px)}
+  #status span{max-width:79px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  #report{width:25px}
+  #content .teamRow{gap:9px;font-size:14px}
+}
+@media(min-width:540px) and (max-width:760px) and (min-height:541px){
+  nav button{font-size:13px;gap:5px;width:auto;padding:0 6px}
+  nav button svg{width:18px}
+}
+@media(max-width:359px){
+  .tools button{padding:0 8px}
+  #seasonNum{display:none}
+  .world #territoryLabel{max-width:118px}
+  #logos{gap:4px}
+  #content .teamRow button:not(.primary,.avatar){font-size:12px;padding:0 6px}
+}
+@media(max-height:540px) and (orientation:landscape){
+  #utilities{display:none}
+  #more{display:flex;left:var(--margin);top:54px;width:34px;height:34px}
+  #season{display:none}
+  #raidBar{top:8px}
+  .world #palette{min-width:200px;width:auto;padding:4px 10px}
+  .world #place{font-size:13px}
+  .minibar{max-width:46vw}
+}

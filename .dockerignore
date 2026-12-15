@@ -1,0 +1,13 @@
+**
+!Dockerfile
+!package.json
+!server.js
+!arena.js
+!auth.js
+!opening.js
+!world.js
+!world-data.js
+!timelapse.js
+!render-worker.js
+!public/
+!public/**

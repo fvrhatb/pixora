@@ -1,0 +1,32 @@
+services:
+  game:
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3317:3317"
+    volumes:
+      - park-data:/data
+    environment:
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://127.0.0.1:3317}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+      VERIFIED_ONLY: ${VERIFIED_ONLY:-0}
+      TWITCH_CLIENT_ID: ${TWITCH_CLIENT_ID:-}
+      TWITCH_CLIENT_SECRET: ${TWITCH_CLIENT_SECRET:-}
+      KICK_CLIENT_ID: ${KICK_CLIENT_ID:-}
+      KICK_CLIENT_SECRET: ${KICK_CLIENT_SECRET:-}
+      ADMIN_KEY: ${ADMIN_KEY:-}
+    tmpfs:
+      - /tmp
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3317/healthz').then(r=>{if(!r.ok)process.exitCode=1}).catch(()=>{process.exitCode=1})"]
+      interval: 20s
+      timeout: 4s
+      start_period: 5s
+      retries: 3
+volumes:
+  park-data:

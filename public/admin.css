@@ -1,0 +1,22 @@
+dialog:has(.park-admin){width:min(580px,94vw)}
+.park-admin{display:grid;gap:14px}
+.park-admin h3{margin:0;font-size:16px;line-height:1.45}
+.park-admin p{line-height:1.5;font-size:14px}
+.park-admin label{display:grid;gap:8px;font-weight:650}
+.park-admin input{width:100%}
+.park-admin-modes,.park-admin-tabs,.park-admin-controls,.park-admin-footer{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.park-admin-modes{background:#f5f3fd;border-radius:14px;padding:4px}
+#content .park-admin-modes button{flex:1 1 auto;border:0}
+#content .park-admin-modes button[aria-pressed=true]{background:white;color:var(--deep);box-shadow:0 1px 3px #23153a22}
+.park-admin-season,.park-admin-confirm{background:#faf9ff;border:1px solid var(--edge);padding:15px;border-radius:14px;display:grid;gap:9px}
+#content .park-admin-tabs button{font-size:13px;padding:0 10px}
+#content .park-admin-tabs button[aria-pressed=true]{background:var(--tint);border-color:var(--violet);color:var(--deep)}
+.park-admin-list{display:grid;gap:7px;list-style:none;padding:0;margin:0;max-height:34dvh;overflow:auto}
+.park-admin-item{display:grid;gap:4px;padding:12px 4px;border-top:1px solid var(--edge);overflow-wrap:anywhere}
+#content .park-admin-controls button,#content .park-admin-footer button{font-size:13px;min-height:36px;white-space:normal}
+#content .park-admin-danger{color:#9e2542;background:#fff3f5;border-color:#f0c7d0}
+.park-admin-footer{justify-content:space-between}
+.park-admin-message:empty{display:none}
+.park-admin-message{color:var(--deep);overflow-wrap:anywhere}
+.park-admin-empty{padding:18px 4px;color:#55566a}
+@media(max-width:450px){.park-admin-tabs{display:grid;grid-template-columns:1fr 1fr}.park-admin-list{max-height:30dvh}}

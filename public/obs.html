@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Pixora · Canlı Yayın Paneli</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/obs.css">
+</head>
+<body>
+  <main class="overlay" aria-label="Pixora canlı yayın paneli">
+    <header class="overlay-header">
+      <img src="/mark.svg" width="28" height="25" alt="">
+      <div class="title"><strong>Pixora</strong><span id="mode"></span></div>
+      <span class="status" id="status" role="status">Bağlanıyor</span>
+    </header>
+    <section class="numbers" aria-label="Canlı istatistikler">
+      <div><b id="online">—</b><span>Çevrimiçi</span></div>
+      <div><b id="total">—</b><span>Sezon hamlesi</span></div>
+      <div><b id="remaining">—</b><span id="season">Kalan süre</span></div>
+    </section>
+    <section class="spotlight" id="spotlight" hidden aria-label="Yayının klanı">
+      <div class="emblem" id="clanLogo" aria-hidden="true"></div>
+      <div class="spotlight-name"><b id="clanName"></b><span id="clanMembers"></span></div>
+      <strong id="clanArea"></strong>
+    </section>
+    <section class="raid" id="raid" hidden aria-label="Klan baskını">
+      <div><b id="raidTitle"></b><span id="raidTarget"></span></div>
+      <strong id="raidTime" aria-label="Geri sayım"></strong>
+    </section>
+    <section class="leaderboard" id="leaderboard" hidden aria-label="Klan sıralaması">
+      <h2>Öndeki klanlar</h2>
+      <ol id="leaders"></ol>
+    </section>
+  </main>
+  <script type="module" src="/obs.js"></script>
+</body>
+</html>

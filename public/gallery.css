@@ -1,0 +1,173 @@
+dialog:has(.season-gallery) {
+  width: min(680px, 94vw);
+}
+
+.season-gallery {
+  display: grid;
+  gap: 14px;
+}
+
+.gallery-mode {
+  justify-self: start;
+  padding: 5px 10px;
+  background: var(--tint);
+  color: var(--deep);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.gallery-list,
+.gallery-standings,
+.gallery-stage {
+  display: grid;
+  gap: 8px;
+}
+
+.gallery-message {
+  padding: 16px;
+  background: #f7f6fc;
+  border-radius: 12px;
+}
+
+#content .gallery-action,
+.gallery-action:link,
+.gallery-action:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  color: var(--ink);
+  background: #fff;
+  font-size: 14px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+#content .gallery-action:hover,
+.gallery-action:hover {
+  background: #f4f1ff;
+}
+
+#content .gallery-list .gallery-action {
+  min-height: 62px;
+  justify-content: flex-start;
+  white-space: normal;
+  text-align: left;
+}
+
+.gallery-list-info {
+  margin-right: auto;
+  display: grid;
+  gap: 2px;
+}
+
+.gallery-list-info > span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.gallery-winner {
+  max-width: 40%;
+  word-break: break-word;
+  color: var(--deep);
+}
+
+.gallery-chevron {
+  color: var(--muted);
+  font-size: 21px;
+}
+
+.gallery-pagination,
+.gallery-detail-tabs,
+.gallery-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gallery-detail-tabs h3,
+.gallery-ranks h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+#content .gallery-tabs [aria-pressed=true] {
+  color: var(--deep);
+  background: var(--tint);
+  border-color: #ded1ff;
+}
+
+.gallery-stage {
+  justify-items: start;
+}
+
+.gallery-canvas {
+  width: 100%;
+  height: auto;
+  max-height: 42dvh;
+  object-fit: contain;
+  background: #211b38;
+  border-radius: 12px;
+  image-rendering: pixelated;
+}
+
+.gallery-ranks {
+  min-width: 0;
+  border: 1px solid #ebe9f3;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.gallery-ranks ol {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  font-size: 13px;
+}
+
+.gallery-ranks ol li,
+.gallery-player {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.gallery-ranks ol li {
+  min-height: 33px;
+  border-top: 1px solid #f0eef8;
+}
+
+.gallery-ranks ol strong {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.gallery-rank {
+  min-width: 19px;
+  color: var(--deep);
+  font-weight: 800;
+}
+
+.gallery-player {
+  overflow-wrap: anywhere;
+}
+
+.gallery-swatch {
+  flex: 0 0 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid #18172820;
+}
+
+@media (min-width: 570px) {
+  .gallery-standings:has(.gallery-ranks + .gallery-ranks) {
+    grid-template-columns: 1fr 1fr;
+  }
+}

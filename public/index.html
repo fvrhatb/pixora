@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Pixora · Ortak piksel tuvali</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="preload" as="font" href="/files/dm-sans-latin-wght-normal.woff2" crossorigin>
+  <link href="/style.css" rel="stylesheet">
+  <link href="/arena.css" rel="stylesheet">
+  <link href="/gallery.css" rel="stylesheet">
+  <link href="/admin.css" rel="stylesheet">
+</head>
+<body>
+<header>
+  <button id="brand" aria-label="Pixora, tuvale dön"><img src="/mark.svg" width="40" height="36" alt=""><canvas id="wordmark" width="34" height="7" aria-label="Pixora"></canvas></button>
+  <nav aria-label="Oyun">
+    <button id="home" data-icon="grid" aria-label="Klasik Tuval"><span>Klasik Tuval</span></button>
+    <button id="world" data-icon="globe" aria-label="Dünya Savaşı"><span>Dünya Savaşı</span></button>
+    <button id="clans" data-icon="users" aria-label="Klanlar"><span>Klanlar</span></button>
+  </nav>
+  <div class="user">
+    <span id="status"><i></i><span id="presence">Bağlanıyor</span></span>
+    <button id="profile" aria-label="Oyuncu profili" data-end="down"><span id="avatar" class="avatar"></span><b id="username">Oyuncu</b></button>
+  </div>
+</header>
+<main>
+  <div id="stage" tabindex="0" role="application" aria-label="Ortak tuval. Bir piksel seç veya ok tuşları ile ilerle. Enter ile boya.">
+    <div id="art"><canvas id="pixels" width="300" height="150"></canvas><canvas id="territories" hidden></canvas><canvas id="intensity" hidden></canvas><span id="lines"></span><canvas id="guide"></canvas><span id="aim" hidden></span><span id="hover" hidden></span></div>
+  </div>
+  <div class="tools">
+    <div class="group"><button class="surface" id="coords" data-icon="cross" title="Koordinata git"><span id="xy">150, 75</span><span class="divide"></span><span id="scale">100%</span></button>
+      <button class="surface" id="season" title="Sezon galerisi" data-icon="timer"><span id="seasonNum">Sezon</span><b id="countdown">--:--:--</b></button>
+    </div>
+    <div class="group">
+      <button id="templates" data-icon="layers" class="surface"><span>Şablonlar</span></button>
+      <button id="share" aria-label="Paylaş" class="surface" data-icon="share"><span>Paylaş</span></button>
+    </div>
+  </div>
+  <section id="utilities" aria-label="Oyun araçları" class="surface">
+    <button id="ranking" data-icon="trophy" aria-label="Sıralama" title="Sıralama"></button>
+    <button id="replay" data-icon="history" aria-label="Geçmiş" title="Geçmiş"></button>
+    <button id="heat" data-icon="fire" aria-label="Isı haritası" title="Isı haritası"></button>
+    <button id="defend" data-icon="shield" aria-label="Bölge savunması" title="Bölge savunması"></button>
+    <button id="studio" data-icon="radio" aria-label="Yayıncı araçları" title="Baskın ve yayıncı araçları"></button>
+  </section>
+  <button class="surface" id="more" data-icon="menu" aria-label="Oyun menüsü"></button>
+  <button class="surface" id="raidBar" hidden data-icon="radio"><span></span></button>
+  <aside>
+    <div class="surface" id="zoom">
+      <button id="in" data-icon="plus" aria-label="Yakınlaştır" title="Yakınlaştır (+)"></button>
+      <button id="out" data-icon="minus" aria-label="Uzaklaştır" title="Uzaklaştır (−)"></button>
+      <button id="fit" data-icon="fit" aria-label="Tuvali ortala" title="Tuvali ortala (0)"></button>
+    </div>
+    <button id="screen" class="surface" data-icon="expand" title="Tam ekran (F)" aria-label="Tam ekran"></button>
+  </aside>
+  <section id="dock" aria-label="Boyama araçları">
+    <div id="guideTools" class="surface minibar" hidden>
+      <span data-icon="layers"></span><span id="progress"></span>
+      <button id="next" data-icon="cross">Sıradaki</button>
+      <button id="hideGuide" data-icon="close" aria-label="Şablonu kapat"></button>
+    </div>
+    <div id="details" class="surface minibar" hidden>
+      <i id="original"></i><span id="cellInfo"></span>
+      <button id="report" data-icon="flag" title="Bildir" aria-label="Hamleyi bildir" hidden></button>
+      <button id="clear" data-icon="close" aria-label="Seçimi kaldır"></button>
+    </div>
+    <div class="surface" id="palette">
+      <button id="territory" hidden><span class="avatar"></span><span id="territoryLabel"></span><small id="area"></small></button>
+      <div id="colors" role="group" aria-label="Renkler"></div>
+      <button id="picker" data-icon="pipette" title="Tuvalden renk al (I)" aria-label="Tuvalden renk al" aria-pressed="false"></button>
+      <span class="divide"></span>
+      <button id="place" class="primary" disabled data-icon="pen"><span>Piksel koy</span></button>
+    </div>
+    <div id="timeline" class="surface" hidden>
+      <button id="play" class="primary" aria-label="Oynat"></button>
+      <div><label for="range" id="frame"></label><input id="range" type="range" min="0" step="1" value="0"></div>
+      <button id="back" data-icon="close">Canlıya dön</button>
+    </div>
+  </section>
+  <button class="surface corner" id="help" data-icon="help" aria-label="Nasıl oynanır?" title="Nasıl oynanır?"></button>
+  <button class="surface corner" id="sound" aria-label="Sesi kapat"></button>
+  <div role="status" id="toast" hidden></div>
+</main>
+<dialog aria-labelledby="title">
+  <div class="heading"><h2 id="title"></h2><button data-icon="close" id="close" aria-label="Kapat"></button></div>
+  <div id="content"></div>
+</dialog>
+<script type="module" src="/app.js"></script>
+</body></html>
